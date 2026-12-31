@@ -436,7 +436,7 @@ export function processPriceToAtomicAmount(
 
   if (typeof price === 'string' || typeof price === 'number') {
     const parsed = moneySchema.safeParse(price);
-    if (!parsed.success) {
+    if (!parsed.success || !Number.isFinite(parsed.data)) {
       return { error: `Invalid price format: ${price}` };
     }
 
